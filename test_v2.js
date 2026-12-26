@@ -3,7 +3,7 @@ const nodes=new Map(), handlers={};
 function node(s){if(!nodes.has(s))nodes.set(s,{innerHTML:'',textContent:'',dataset:{},classList:{add(){},remove(){},toggle(){}},setAttribute(){}});return nodes.get(s)}
 const storage={};const loc={hash:'#home'};
 const ctx={console,localStorage:{getItem:k=>storage[k]||null,setItem:(k,v)=>storage[k]=v},location:loc,history:{pushState:(a,b,h)=>loc.hash=h,replaceState:(a,b,h)=>loc.hash=h},document:{querySelector:node,querySelectorAll:()=>[],documentElement:{dataset:{}},addEventListener:(k,f)=>handlers[k]=f},scrollTo(){},addEventListener(){},requestAnimationFrame:f=>f(),setTimeout:f=>0,clearTimeout(){},confirm:()=>true};ctx.window=ctx;vm.createContext(ctx);
-for(const f of ['characters.js','knowledge.js','v2-data.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);
+for(const f of ['characters.js','knowledge.js','v2-data.js','v3-data.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);
 let src=fs.readFileSync('app.js','utf8');src=src.replace('readRoute();\n})();',`readRoute();window.test={go,render,openUniverse,startGame,answer,nextQuestion,flip,rankIndex,byName,get prefs(){return prefs},get quiz(){return quiz},get puzzle(){return puzzle},get squad(){return squad},get mem(){return mem},get current(){return current}};\n})();`);
 vm.runInContext(src,ctx);const t=ctx.test,main=()=>node('#main').innerHTML;
 const C=ctx.CHARACTERS,A=ctx.ATLAS,V=ctx.ATLAS_V2;
@@ -17,7 +17,7 @@ t.openUniverse('variants');for(let i=0;i<V.variantGroups.length;i++){change('var
 t.openUniverse('relations','Thor');assert(main().includes('Loki'));click({relFocus:'Loki'});assert(main().includes('Loki'));click({relFilter:'family'});assert(main().includes('Thor'));
 t.openUniverse('anatomy','Iron Man');click({part:'1'});assert(main().includes('Reactor ARC'));
 t.openUniverse('gear','Iron Man');assert(main().includes('Mark III'));t.openUniverse('powers','physical');click({action:'explore-power'});assert(t.current==='explore');
-t.openUniverse('movies');assert.equal((main().match(/class="movie v2-movie"/g)||[]).length,39);click({movieOrder:'story'});assert.equal((main().match(/class="movie v2-movie"/g)||[]).length,39);change('phaseSelect','6');assert.equal((main().match(/class="movie v2-movie"/g)||[]).length,3);
+t.openUniverse('movies');assert.equal((main().match(/class="movie v2-movie"/g)||[]).length,38);click({movieOrder:'story'});assert.equal((main().match(/class="movie v2-movie"/g)||[]).length,38);change('phaseSelect','6');assert.equal((main().match(/class="movie v2-movie"/g)||[]).length,3);
 for(const type of ['photo','power','team','role','artifact','clues']){t.startGame(type);const q=t.quiz;for(let i=0;i<q.questions.length;i++){assert(q.options.includes(q.correct));assert(main().includes('data-answer'));if(type==='clues'){click({action:'more-clue'});assert(q.hint===2)}t.answer(q.correct);t.nextQuestion()}assert(q.done);assert(t.prefs.completed[type]===1,type)}
 for(const level of ['easy','medium','hard']){
  click({level});t.startGame('squad');const s=t.squad;for(const id of s.correct)click({squad:String(id)});click({action:'check-squad'});assert(s.result===true);
