@@ -33,3 +33,27 @@
 @media(max-width:1000px){.lab-encyclopedia,.world-grid,.journey-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.lab-banner{grid-template-columns:1fr;gap:12px;padding:16px}.lab-grid{grid-template-columns:1fr}.lab-tile{min-height:87px;padding:12px}.lab-tile h3{font-size:1.05rem}.lab-encyclopedia,.family-edges,.scan-shell,.studio-layout{grid-template-columns:1fr}.world-grid{grid-template-columns:1fr 1fr;gap:9px}.world-copy{padding:10px}.world-copy h3{font-size:1rem}.world-copy p{font-size:.76rem}.world-visual{height:100px}.planet-orb{width:56px;height:56px}.orbit{width:95px}.legacy-panel{grid-template-columns:1fr;padding:12px}.legacy-panel>div:first-child{max-width:170px;margin:auto;text-align:center}.legacy-steps article{padding:10px;gap:9px}.journey-grid{grid-template-columns:1fr 1fr;gap:9px}.journey-card>div:last-child{padding:10px}.journey-card h3{font-size:1.02rem}.journey-card p{font-size:.76rem}.journey-current{grid-template-columns:1fr;text-align:center}.journey-current>.portrait{max-width:190px;margin:auto}.journey-current .rowwrap{justify-content:center}.ask-results{grid-template-columns:repeat(3,minmax(0,1fr))}.scan-preview{height:190px}.hero-builder-art{max-width:235px}.hero-collection{grid-template-columns:1fr 1fr}.hero-collection .detail-box{padding:9px}.extra-picture-answers{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.accent-swatches{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-banner-buttons button{font-size:.8rem}.family-edge{grid-template-columns:minmax(65px,100px) minmax(65px,1fr) minmax(65px,100px)}}
 @media(prefers-reduced-motion:reduce){.lab-tile,.shadow-portrait img{transition:none}.lab-tile:hover{transform:none}}
+
+/* v3.1 — compact iPhone toolbar, distinct library action. */
+.universe-library-action{display:flex;align-items:center;margin:0 0 16px}
+.universe-library-action .btn{min-height:46px}
+@media(max-width:780px){
+  .topbar{gap:10px}
+  .brand{min-width:0;flex:1 1 auto}
+  .brand img{flex:0 0 auto}
+  .profile{flex:0 0 auto;max-width:min(42vw,166px);min-height:43px;padding:8px 10px;gap:6px}
+  .profile-icon{flex:0 0 auto}
+  #profileName{white-space:normal;overflow-wrap:anywhere;line-height:1.17;text-align:left;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:520px){
+  .universe-library-action{margin:0 0 17px}
+  .universe-library-action .btn{width:100%;min-height:46px;font-size:.95rem}
+  .profile{max-width:min(43vw,152px);padding:7px 9px;gap:6px}
+}
+@media(max-width:350px){
+  .topbar{padding-right:11px;padding-left:11px;gap:7px}
+  .brand{gap:7px;font-size:1.12rem}
+  .brand img{width:34px;height:34px}
+  .brand small{font-size:6.5px;letter-spacing:.10em}
+  .profile{font-size:.80rem;padding:7px 8px;gap:5px;max-width:44vw}
+}
